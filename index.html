@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AjelTrend — US &amp; UK Breaking News, Finance, Cyber Risk &amp; Insurance</title>
+    <meta name="description" content="AjelTrend delivers fast US &amp; UK trending news, market hours, tax break deadlines, cybersecurity stock alerts, and 2027 insurance guides.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://ajeltrend.online/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AjelTrend">
+    <meta property="og:title" content="AjelTrend — US &amp; UK Breaking News, Finance &amp; Insurance">
+    <meta property="og:description" content="Real-time coverage of Wall Street hours, Google Gemini hack &amp; cyber insurance, 2026 tax breaks, and major US/UK trends.">
+    <meta property="og:url" content="https://ajeltrend.online/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop">
+
+    <style>
+        :root {
+            --primary: #1b0b2e;
+            --accent: #6a0dad;
+            --highlight: #ff2a85;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+
+        /* WordPress-style Header */
+        .site-header {
+            background-color: var(--primary);
+            color: #fff;
+            border-bottom: 3px solid var(--highlight);
+        }
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+        .brand {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .brand span { color: var(--highlight); }
+        .tagline {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .search-box {
+            display: flex;
+            gap: 6px;
+        }
+        .search-box input {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #fff;
+            font-size: 14px;
+            width: 210px;
+        }
+        .search-box button {
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            background: var(--highlight);
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Nav Bar */
+        .nav-bar {
+            background-color: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .nav-btn {
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-btn.active, .nav-btn:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1140px;
+            margin: 22px auto;
+            padding: 0 20px;
+        }
+        .wp-layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Featured Post Card (WordPress Loop) */
+        .section-heading {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+            margin-bottom: 16px;
+        }
+        .post-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        }
+        .post-card-horizontal {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+        }
+        .post-thumb {
+            width: 100%;
+            height: 100%;
+            min-height: 190px;
+            object-fit: cover;
+            display: block;
+            background: #e2e8f0;
+        }
+        .post-body {
+            padding: 18px 20px;
+        }
+        .cat-badge {
+            display: inline-block;
+            background: #f3e8ff;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .post-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+        .post-title a:hover { color: var(--accent); }
+        .post-meta {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+        .post-excerpt {
+            font-size: 15px;
+            color: #334155;
+            margin-bottom: 14px;
+        }
+        .read-more {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .read-more:hover { background: var(--accent); }
+
+        /* Sidebar */
+        .widget {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .widget-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary);
+            border-bottom: 2px solid #f3e8ff;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .widget-list {
+            list-style: none;
+        }
+        .widget-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+        .widget-list li:last-child { border-bottom: none; }
+        .widget-list a:hover { color: var(--accent); font-weight: 600; }
+
+        /* Footer */
+        .site-footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 13px;
+            border-top: 3px solid var(--accent);
+        }
+
+        @media (max-width: 860px) {
+            .wp-layout { grid-template-columns: 1fr; }
+            .post-card-horizontal { grid-template-columns: 1fr; }
+            .search-box input { width: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div>
+            <a href="https://ajeltrend.online/" class="brand">Ajel<span>Trend</span></a>
+            <div class="tagline">US &amp; UK Breaking News, Finance, Cyber Risk &amp; Insurance</div>
+        </div>
+        <div class="search-box">
+            <input type="text" id="siteSearch" placeholder="Search articles..." oninput="filterPosts()">
+            <button type="button" onclick="filterPosts()">Search</button>
+        </div>
+    </div>
+</header>
+
+<nav class="nav-bar" aria-label="Main Categories">
+    <div class="nav-inner">
+        <button type="button" class="nav-btn active" onclick="filterCat('all', this)">All News</button>
+        <button type="button" class="nav-btn" onclick="filterCat('finance', this)">Finance &amp; Tax</button>
+        <button type="button" class="nav-btn" onclick="filterCat('cyber', this)">Cyber &amp; Insurance</button>
+        <button type="button" class="nav-btn" onclick="filterCat('sports', this)">US Sports</button>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="wp-layout">
+        <!-- Main Content Feed -->
+        <section id="postsFeed">
+            <h2 class="section-heading">Latest Featured Article</h2>
+
+            <!-- Article Card: Dec 30, 2026 -->
+            <article class="post-card post-card-horizontal" data-cat="finance cyber sports" data-title="dec 30 2026 google gemini hack cyber insurance crwd panw pltr nye stock market hours tax break debt crisis bowl games">
+                <a href="us-uk-market-cyber-insurance-tax-breaks-dec-30-2026.html">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" alt="Google Gemini hack cyber insurance and Dec 30 2026 US UK briefing" class="post-thumb" loading="eager">
+                </a>
+                <div class="post-body">
+                    <span class="cat-badge">Finance &amp; Cyber Risk</span>
+                    <h3 class="post-title">
+                        <a href="us-uk-market-cyber-insurance-tax-breaks-dec-30-2026.html">Dec 30, 2026 US &amp; UK Briefing: Google Gemini Hack &amp; Cyber Insurance, NYE Market Hours &amp; Tax Break Rules</a>
+                    </h3>
+                    <div class="post-meta">December 30, 2026 &bull; 14 min read &bull; By AjelTrend Desk</div>
+                    <p class="post-excerpt">CRWD, PANW, and OKTA rally after Google discloses a Gemini AI code breach. Plus NYSE/Nasdaq New Year's Eve 2026 hours, forgiven mortgage debt tax break rules (Form 982), and Dec 30 bowl games.</p>
+                    <a href="us-uk-market-cyber-insurance-tax-breaks-dec-30-2026.html" class="read-more">Read Full Article &rarr;</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- WordPress-style Sidebar -->
+        <aside>
+            <div class="widget">
+                <div class="widget-title">Trending Topics</div>
+                <ul class="widget-list">
+                    <li><a href="us-uk-market-cyber-insurance-tax-breaks-dec-30-2026.html#sec-cyber-stocks">Google Gemini Hack &amp; CRWD / PANW Rally</a></li>
+                    <li><a href="us-uk-market-cyber-insurance-tax-breaks-dec-30-2026.html#sec-nye-market">Is the Stock Market Open on New Year's Eve 2026?</a></li>
+                    <li><a href="us-uk-market-cyber-insurance-tax-breaks-dec-30-2026.html#sec-tax-debt">2026 Forgiven Mortgage Debt Tax Break</a></li>
+                    <li><a href="us-uk-market-cyber-insurance-tax-breaks-dec-30-2026.html#sec-bowl-games">Music City Bowl &amp; Gator Bowl 2026</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    &copy; 2026 AjelTrend (ajeltrend.online) &mdash; US &amp; UK Breaking News, Finance &amp; Insurance Guides.
+</footer>
+
+<script>
+function filterCat(cat, btn) {
+    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.post-card').forEach(function(card) {
+        var cats = card.getAttribute('data-cat') || '';
+        card.style.display = (cat === 'all' || cats.indexOf(cat) !== -1) ? '' : 'none';
+    });
+}
+
+function filterPosts() {
+    var q = (document.getElementById('siteSearch').value || '').toLowerCase().trim();
+    document.querySelectorAll('.post-card').forEach(function(card) {
+        var title = card.getAttribute('data-title') || '';
+        card.style.display = (!q || title.indexOf(q) !== -1) ? '' : 'none';
+    });
+}
+</script>
+
+</body>
+</html>
